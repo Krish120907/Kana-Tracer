@@ -12,11 +12,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-/** Practice hub: kana tracing and flashcards now; drills, reading and listening later. */
+/** Practice hub: kana tracing, flashcards and grammar drills now; reading and listening later. */
 @Composable
 fun PracticeScreen(
     onOpenKanaTrace: () -> Unit,
     onOpenFlashcards: () -> Unit,
+    onOpenGrammarDrill: () -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -24,7 +25,8 @@ fun PracticeScreen(
     ) {
         Text("Practice", style = MaterialTheme.typography.headlineMedium)
         Button(onClick = onOpenFlashcards) { Text("Flashcards and reviews") }
+        Button(onClick = onOpenGrammarDrill) { Text("Grammar drills") }
         OutlinedButton(onClick = onOpenKanaTrace) { Text("Kana tracing") }
-        Text("Grammar drills, reading and listening arrive in later phases.", style = MaterialTheme.typography.bodyMedium)
+        Text("Reading and listening arrive in later phases.", style = MaterialTheme.typography.bodyMedium)
     }
 }
