@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/krish/N5-Japanese/tools/convert_vocab.py", line 157, in <module>
+    main()
+  File "/home/krish/N5-Japanese/tools/convert_vocab.py", line 136, in main
+    meaning = "; ".join(entry["glosses"][:2]) if entry and entry["glosses"] else ""
+                                                           ~~~~~^^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
