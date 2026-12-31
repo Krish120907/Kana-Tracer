@@ -5,49 +5,55 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 
-/** Loads kana and stroke JSON from read-only assets, off the main thread. */
+/**
+ * Loads [KanaData] from the read-only app assets, off the main thread.
+ * Result is cached in memory after the first load.
+ */
 object KanaRepository {
 
-    @Volatile private var cached: KanaData? = null
+    @Volatile private var cache: KanaData? = null
 
     suspend fun load(context: Context): KanaData {
-        cached?.let { return it }
+        cache?.let { return it }
         return withContext(Dispatchers.IO) {
             val app = context.applicationContext
-            val items = mutableListOf<KanaItem>()
-            val kanaArr = JSONArray(app.assets.open("kana.json").bufferedReader().use { it.readText() })
-            for (i in 0 until kanaArr.length()) {
-                val o = kanaArr.getJSONObject(i)
-                items.add(
-                    KanaItem(
-                        id = o.getString("id"),
-                        kana = o.getString("kana"),
-                        romaji = o.optString("romaji"),
-                        script = o.getString("script"),
-                        category = o.getString("category"),
-                        reviewed = o.getBoolean("reviewed"),
-                    )
-                )
-            }
-            val strokes = mutableMapOf<String, StrokeData>()
-            val strokeArr = JSONArray(app.assets.open("strokes.json").bufferedReader().use { it.readText() })
-            for (i in 0 until strokeArr.length()) {
-                val o = strokeArr.getJSONObject(i)
-                val id = o.getString("id")
-                val strokeList = mutableListOf<List<FloatArray>>()
-                val arr = o.getJSONArray("strokes")
-                for (s in 0 until arr.length()) {
-                    val pts = mutableListOf<FloatArray>()
-                    val stroke = arr.getJSONArray(s)
-                    for (p in 0 until stroke.length()) {
-                        val pt = stroke.getJSONArray(p)
-                        pts.add(floatArrayOf(pt.getDouble(0).toFloat(), pt.getDouble(1).toFloat()))
-                    }
-                    strokeList.add(pts)
-                }
-                strokes[id] = StrokeData(id, o.getString("char"), o.getInt("strokeCount"), strokeList)
-            }
-            KanaData(items, strokes).also { cached = it }
+            val items  = parseKana(app)
+            val strokes = parseStrokes(app)
+            KanaData(items, strokes).also { cache = it }
         }
+    }
+
+    private fun parseKana(context: Context): List<KanaItem> {
+        val json = JSONArray(context.assets.open("kana.json").bufferedReader().use { it.readText() })
+        return List(json.length()) { i ->
+            val o = json.getJSONObject(i)
+            KanaItem(
+                id       = o.getString("id"),
+                kana     = o.getString("kana"),
+                romaji   = o.optString("romaji"),
+                script   = o.getString("script"),
+                category = o.getString("category"),
+                reviewed = o.getBoolean("reviewed"),
+            )
+        }
+    }
+
+    private fun parseStrokes(context: Context): Map<String, StrokeData> {
+        val json = JSONArray(context.assets.open("strokes.json").bufferedReader().use { it.readText() })
+        val map  = HashMap<String, StrokeData>(json.length())
+        for (i in 0 until json.length()) {
+            val o      = json.getJSONObject(i)
+            val id     = o.getString("id")
+            val sArr   = o.getJSONArray("strokes")
+            val strokes = List(sArr.length()) { s ->
+                val pts = sArr.getJSONArray(s)
+                List(pts.length()) { p ->
+                    val pt = pts.getJSONArray(p)
+                    floatArrayOf(pt.getDouble(0).toFloat(), pt.getDouble(1).toFloat())
+                }
+            }
+            map[id] = StrokeData(id, o.getString("char"), o.getInt("strokeCount"), strokes)
+        }
+        return map
     }
 }
