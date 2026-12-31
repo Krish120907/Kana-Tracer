@@ -2,6 +2,8 @@ package com.example.n5study.ui.screens.learn
 
 import com.example.n5study.data.KanaItem
 import com.example.n5study.data.KanjiItem
+import com.example.n5study.data.GrammarExample
+import com.example.n5study.data.GrammarItem
 import com.example.n5study.data.VocabItem
 
 /**
@@ -36,6 +38,18 @@ object LearnFilters {
                 it.meanings.any { m -> m.lowercase().contains(q) } ||
                 it.onyomi.any { r -> r.contains(q) } ||
                 it.kunyomi.any { r -> r.contains(q) }
+        }
+    }
+
+    fun grammar(items: List<GrammarItem>, query: String): List<GrammarItem> {
+        val q = query.trim().lowercase()
+        if (q.isEmpty()) return items
+        return items.filter {
+            it.pattern.contains(q) ||
+                it.meaning.lowercase().contains(q) ||
+                it.formation.contains(q) ||
+                it.tags.any { t -> t.lowercase().contains(q) } ||
+                it.examples.any { e -> e.ja.contains(q) || e.en.lowercase().contains(q) }
         }
     }
 }

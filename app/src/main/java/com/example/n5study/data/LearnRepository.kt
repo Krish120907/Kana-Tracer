@@ -28,7 +28,14 @@ object LearnRepository {
                             meaning = o.getString("meaning"),
                             partOfSpeech = o.optString("partOfSpeech"),
                             topic = o.optString("topic"),
-                            example = o.optString("example"),
+                            example = o.optJSONObject("example")?.let { ex ->
+                                VocabExample(
+                                    ja = ex.optString("ja"),
+                                    furigana = ex.optString("furigana"),
+                                    en = ex.optString("en"),
+                                    tatoebaId = ex.optString("tatoebaId").takeIf { it.isNotEmpty() },
+                                )
+                            },
                             reviewed = o.getBoolean("reviewed"),
                         )
                     )
@@ -91,8 +98,22 @@ object LearnRepository {
                             pattern = o.getString("pattern"),
                             meaning = o.getString("meaning"),
                             formation = o.getString("formation"),
-                            examples = o.optJSONArray("examples")?.toStringList() ?: emptyList(),
+                            examples = buildList {
+                                val exArr = o.optJSONArray("examples") ?: JSONArray()
+                                for (e in 0 until exArr.length()) {
+                                    val x = exArr.getJSONObject(e)
+                                    add(
+                                        GrammarExample(
+                                            ja = x.optString("ja"),
+                                            furigana = x.optString("furigana"),
+                                            en = x.optString("en"),
+                                        )
+                                    )
+                                }
+                            },
                             commonMistake = o.optString("commonMistake"),
+                            notes = o.optString("notes"),
+                            tags = o.optJSONArray("tags")?.toStringList() ?: emptyList(),
                             reviewed = o.getBoolean("reviewed"),
                         )
                     )

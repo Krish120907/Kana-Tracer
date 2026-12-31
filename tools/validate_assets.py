@@ -42,8 +42,8 @@ def main():
     vocab = load("vocab.json")
     kanji = load("kanji.json")
 
-    if kana is None or strokes is None or vocab is None or kanji is None:
-        fail("kana/strokes/vocab/kanji assets must all exist at this phase")
+    if kana is None or strokes is None or vocab is None or kanji is None or load("grammar.json") is None:
+        fail("kana/strokes/vocab/kanji/grammar assets must all exist at this phase")
 
     # Kana
     required = {"id", "kana", "romaji", "script", "category", "reviewed"}
@@ -108,6 +108,25 @@ def main():
     if chars != N5_KANJI:
         errors.append("kanji asset does not match the N5 kanji list")
 
+    # Grammar
+    grammar = load("grammar.json")
+    if grammar is not None:
+        greq = {"id", "pattern", "meaning", "formation", "examples", "commonMistake", "reviewed"}
+        check_ids(grammar, "grammar")
+        for it in grammar:
+            fields = greq - set(it)
+            if fields:
+                errors.append(f"grammar {it.get('id')} missing {sorted(fields)}")
+                continue
+            if len(it["examples"]) < 2:
+                errors.append(f"grammar {it['id']} has fewer than 2 examples")
+            elif len(it["examples"]) < 3:
+                print(f"note: grammar {it['id']} has 2 examples; third authored in phase 6")
+            for ex in it["examples"]:
+                if not ex.get("ja") or not ex.get("en"):
+                    errors.append(f"grammar {it['id']} example missing ja/en")
+                    break
+
     # Questions: validate any present question files, including furigana rule.
     for qfile in sorted(A.glob("questions*.json")):
         for q in json.loads(qfile.read_text(encoding="utf-8")):
@@ -132,8 +151,10 @@ def main():
         fail(f"{len(errors)} validation errors")
 
     print("kana:", len(kana), "stroke files:", len(strokes),
-          "vocab:", len(vocab), "kanji:", len(kanji))
-    unreviewed = sum(1 for it in vocab + kanji + kana if not it["reviewed"])
+          "vocab:", len(vocab), "kanji:", len(kanji),
+          "grammar:", len(load("grammar.json") or []))
+    grammar_items = load("grammar.json") or []
+    unreviewed = sum(1 for it in vocab + kanji + kana + grammar_items if not it["reviewed"])
     print("unreviewed items:", unreviewed)
 
 # The N5 kanji list is loaded from the generated asset so validation also pins

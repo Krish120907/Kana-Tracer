@@ -79,6 +79,12 @@ fun LearnScreen(onTraceKana: (Int) -> Unit, vm: LearnViewModel = viewModel()) {
                                 Text("${item.kanji.ifBlank { item.kana }} 【${item.kana}】", style = MaterialTheme.typography.titleMedium)
                                 Text("${item.romaji} — ${item.meaning}", style = MaterialTheme.typography.bodyMedium)
                                 Text(item.topic, style = MaterialTheme.typography.bodySmall)
+                                item.example?.let { ex ->
+                                    Text(ex.ja, style = MaterialTheme.typography.bodySmall)
+                                    Text(ex.en, style = MaterialTheme.typography.bodySmall)
+                                }
+                                item.example?.ja?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                                item.example?.en?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                             }
                         }
                     }
@@ -95,12 +101,19 @@ fun LearnScreen(onTraceKana: (Int) -> Unit, vm: LearnViewModel = viewModel()) {
                     }
                 }
                 LearnSection.GRAMMAR -> LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    items(state.grammar) { item ->
+                    items(LearnFilters.grammar(state.grammar, state.query)) { item ->
                         Card(modifier = Modifier.fillMaxWidth()) {
-                            Column(modifier = Modifier.padding(10.dp)) {
-                                Text(item.pattern, style = MaterialTheme.typography.titleMedium)
+                            Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("${item.pattern} — ${item.tags.joinToString("/")}", style = MaterialTheme.typography.titleMedium)
                                 Text(item.meaning)
                                 Text(item.formation, style = MaterialTheme.typography.bodySmall)
+                                item.examples.forEach { ex ->
+                                    Text(ex.ja)
+                                    Text(ex.en, style = MaterialTheme.typography.bodySmall)
+                                }
+                                if (item.commonMistake.isNotEmpty()) {
+                                    Text("Common mistake: ${item.commonMistake}", style = MaterialTheme.typography.bodySmall)
+                                }
                             }
                         }
                     }

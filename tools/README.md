@@ -12,12 +12,18 @@ Downloads raw sources to `sources/` (git-ignored) and writes validated JSON asse
   `curl -o sources/kanjidic2.xml.gz http://www.edrdg.org/pub/Nihongo/kanjidic2.xml.gz`
 - Jonathan Waller JLPT N5 lists (CC BY): tanos.co.uk is offline, so we use the
   verbatim mirror https://github.com/Bluskyo/JLPT_Vocabulary (`sources/waller-mirror`).
+- OpenJLPT (https://github.com/evanclan/OpenJLPT, CC BY-SA 4.0): grammar dataset
+  and Tatoeba-linked vocabulary examples (Tatoeba CC BY 2.0 FR). Downloads:
+  `curl -o sources/openjlpt/grammar_n5.json https://raw.githubusercontent.com/evanclan/OpenJLPT/main/data/json/grammar/n5.json`
+  (same pattern for `vocab/n5.json`); keep upstream LICENSE and NOTICE.md there.
 
 ## Steps
-1. `python3 tools/convert_kana.py`   -> assets/kana.json, assets/strokes.json
+1. `python3 tools/convert_kana.py`    -> assets/kana.json, assets/strokes.json
 2. `python3 tools/convert_vocab.py`   -> assets/vocab.json
-3. `python3 tools/convert_kanji.py`   -> assets/kanji.json
-4. `python3 tools/validate_assets.py` -> validates every asset and prints counts
+3. `python3 tools/convert_kanji.py`    -> assets/kanji.json
+4. `python3 tools/convert_grammar.py`  -> assets/grammar.json
+5. `python3 tools/enrich_vocab_examples.py` -> fills vocab example fields
+6. `python3 tools/validate_assets.py`  -> validates every asset and prints counts
 
-Grammar questions and example sentences are authored in later phases; every
-authored item is emitted with `"reviewed": false`.
+Common-mistake texts for grammar and further authored sentences are written in
+later phases; every authored item is emitted with `"reviewed": false`.
