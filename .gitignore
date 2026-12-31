@@ -1,12 +1,81 @@
+# ============================================================
+# N5 Japanese Study App — .gitignore
+# ============================================================
+
+# ------ Gradle build artefacts ------
 .gradle/
 build/
 app/build/
-local.properties
+**/build/
+
+# Local Gradle caches (not needed for reproducible builds)
+.gradle/
+gradle/wrapper/gradle-wrapper.jar.tmp
+
+# ------ IDE — IntelliJ / Android Studio ------
 .idea/
 *.iml
+*.ipr
+*.iws
+out/
+captures/
+
+# ------ IDE — VS Code ------
+.vscode/
+*.code-workspace
+
+# ------ OS artefacts ------
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+# Windows alternate data streams written by browsers/downloads
 *:Zone.Identifier
-sources/
+
+# ------ Android signing secrets (NEVER commit) ------
 *.keystore
 *.jks
+*.p12
+*.pfx
+# Allow an empty placeholder directory readme if present
 !keystores/README.md
+
+# ------ Local SDK / environment config ------
+# Contains sdk.dir and optional signing credentials
+local.properties
+
+# ------ Raw content sources (large; downloaded on demand) ------
+# See tools/README.md for how to re-download these.
+sources/
+
+# ------ Python tooling artefacts ------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+*.egg
+.eggs/
+.env
+.venv
+venv/
+env/
+pip-log.txt
+tools/.last_vocab.log
+
+# ------ Kotlin / JVM ------
+.kotlin/
+*.class
+
+# ------ Misc editor swaps ------
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
