@@ -29,12 +29,19 @@ class KanaTraceViewModel(app: Application) : AndroidViewModel(app) {
     val state: StateFlow<UiState> = _state.asStateFlow()
 
     private lateinit var data: KanaData
+    private var pendingInitialIndex: Int = -1
     val settings = SettingsStore(app)
+
+    fun setInitialIndex(index: Int) {
+        pendingInitialIndex = index
+        if (_state.value.items.isNotEmpty() && index >= 0) select(index)
+    }
 
     init {
         viewModelScope.launch {
             data = KanaRepository.load(app)
             _state.value = UiState(loading = false, items = data.items, strokes = strokesFor(0))
+            if (pendingInitialIndex >= 0) select(pendingInitialIndex)
         }
     }
 

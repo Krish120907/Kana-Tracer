@@ -16,18 +16,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.n5study.ui.nav.Routes
 import com.example.n5study.ui.nav.Tab
 import com.example.n5study.ui.screens.HomeScreen
-import com.example.n5study.ui.screens.LearnScreen
 import com.example.n5study.ui.screens.PracticeScreen
 import com.example.n5study.ui.screens.ProgressScreen
 import com.example.n5study.ui.screens.SettingsScreen
 import com.example.n5study.ui.screens.TestScreen
+import com.example.n5study.ui.screens.learn.LearnScreen
 import com.example.n5study.ui.screens.practice.KanaTraceScreen
 
 @Composable
@@ -66,12 +68,17 @@ fun AppRoot() {
             modifier = Modifier.padding(padding),
         ) {
             composable(Tab.HOME.route) { HomeScreen(onOpenSettings = { navController.navigate(Routes.SETTINGS) }) }
-            composable(Tab.LEARN.route) { LearnScreen() }
+            composable(Tab.LEARN.route) { LearnScreen(onTraceKana = { index -> navController.navigate("${Routes.KANA_TRACE}/$index") }) }
             composable(Tab.PRACTICE.route) { PracticeScreen(onOpenKanaTrace = { navController.navigate(Routes.KANA_TRACE) }) }
             composable(Tab.TEST.route) { TestScreen() }
             composable(Tab.PROGRESS.route) { ProgressScreen() }
             composable(Routes.SETTINGS) { SettingsScreen() }
-            composable(Routes.KANA_TRACE) { KanaTraceScreen(onBack = { navController.popBackStack() }) }
+            composable("${Routes.KANA_TRACE}/{index}", arguments = listOf(navArgument("index") { type = NavType.IntType; defaultValue = -1 })) {
+                KanaTraceScreen(
+                    initialIndex = it.arguments?.getInt("index") ?: -1,
+                    onBack = { navController.popBackStack() },
+                )
+            }
         }
     }
 }

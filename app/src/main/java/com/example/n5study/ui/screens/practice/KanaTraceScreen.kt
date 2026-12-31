@@ -43,12 +43,14 @@ import com.example.n5study.drawing.StrokeMatcher
 @Composable
 fun KanaTraceScreen(
     onBack: () -> Unit,
+    initialIndex: Int = -1,
     vm: KanaTraceViewModel = viewModel(),
 ) {
     val state by vm.state.collectAsState()
     val context = LocalContext.current
     val speaker = remember { TtsSpeaker(context) }
     DisposableEffect(Unit) { onDispose { speaker.shutdown() } }
+    LaunchedEffect(initialIndex) { if (initialIndex >= 0) vm.setInitialIndex(initialIndex) }
 
     val userStrokes = remember { mutableStateListOf<MutableList<FloatArray>>() }
     var animate by remember { mutableStateOf(false) }
