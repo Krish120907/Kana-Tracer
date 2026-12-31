@@ -1,7 +1,14 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+}
+
+val localProps = Properties().also { props ->
+    val f = rootProject.file("local.properties")
+    if (f.exists()) props.load(f.inputStream())
 }
 
 android {
@@ -13,14 +20,32 @@ android {
         minSdk = 26
         targetSdk = 34
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
+    }
+
+    val storeFile   = localProps.getProperty("keystore.file", "")
+    val storePass   = localProps.getProperty("keystore.password", "")
+    val keyAlias    = localProps.getProperty("keystore.keyAlias", "")
+    val keyPass     = localProps.getProperty("keystore.keyPassword", "")
+    val canSign     = storeFile.isNotBlank() && storePass.isNotBlank()
+
+    if (canSign) {
+        signingConfigs {
+            create("release") {
+                this.storeFile     = file(storeFile)
+                this.storePassword = storePass
+                this.keyAlias      = keyAlias
+                this.keyPassword   = keyPass
+            }
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled    = true
+            isShrinkResources  = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (canSign) signingConfig = signingConfigs.getByName("release")
         }
     }
 
