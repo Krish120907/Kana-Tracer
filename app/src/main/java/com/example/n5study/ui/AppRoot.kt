@@ -28,6 +28,7 @@ import com.example.n5study.ui.screens.PracticeScreen
 import com.example.n5study.ui.screens.ProgressScreen
 import com.example.n5study.ui.screens.SettingsScreen
 import com.example.n5study.ui.screens.TestScreen
+import com.example.n5study.ui.screens.practice.KanaTraceScreen
 
 @Composable
 fun AppRoot() {
@@ -66,10 +67,11 @@ fun AppRoot() {
         ) {
             composable(Tab.HOME.route) { HomeScreen(onOpenSettings = { navController.navigate(Routes.SETTINGS) }) }
             composable(Tab.LEARN.route) { LearnScreen() }
-            composable(Tab.PRACTICE.route) { PracticeScreen() }
+            composable(Tab.PRACTICE.route) { PracticeScreen(onOpenKanaTrace = { navController.navigate(Routes.KANA_TRACE) }) }
             composable(Tab.TEST.route) { TestScreen() }
             composable(Tab.PROGRESS.route) { ProgressScreen() }
             composable(Routes.SETTINGS) { SettingsScreen() }
+            composable(Routes.KANA_TRACE) { KanaTraceScreen(onBack = { navController.popBackStack() }) }
         }
     }
 }

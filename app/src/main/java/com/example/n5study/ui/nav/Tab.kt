@@ -11,4 +11,5 @@ enum class Tab(val route: String, val label: String) {
 
 object Routes {
     const val SETTINGS = "settings"
+    const val KANA_TRACE = "kana-trace"
 }
