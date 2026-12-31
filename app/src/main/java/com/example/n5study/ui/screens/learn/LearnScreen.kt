@@ -28,6 +28,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 @Composable
 fun LearnScreen(onTraceKana: (Int) -> Unit, vm: LearnViewModel = viewModel()) {
     val state by vm.state.collectAsState()
+    // Completion tick once an item has been answered correctly at least once.
+    val tick: (String) -> String = { id -> if ((state.snapshot?.levelOf(id) ?: 0) > 0) "✓ " else "" }
 
     Column(modifier = Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Learn", style = MaterialTheme.typography.headlineMedium)
@@ -66,7 +68,7 @@ fun LearnScreen(onTraceKana: (Int) -> Unit, vm: LearnViewModel = viewModel()) {
                                 modifier = Modifier.fillMaxWidth().padding(10.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
-                                Text("${item.kana}  ${item.romaji}", style = MaterialTheme.typography.titleMedium)
+                                Text("${tick(item.id)}${item.kana}  ${item.romaji}", style = MaterialTheme.typography.titleMedium)
                                 OutlinedButton(onClick = { onTraceKana(index) }) { Text("Trace") }
                             }
                         }
@@ -76,7 +78,7 @@ fun LearnScreen(onTraceKana: (Int) -> Unit, vm: LearnViewModel = viewModel()) {
                     items(LearnFilters.vocab(state.vocab, state.query)) { item ->
                         Card(modifier = Modifier.fillMaxWidth()) {
                             Column(modifier = Modifier.padding(10.dp)) {
-                                Text("${item.kanji.ifBlank { item.kana }} 【${item.kana}】", style = MaterialTheme.typography.titleMedium)
+                                Text("${tick(item.id)}${item.kanji.ifBlank { item.kana }} 【${item.kana}】", style = MaterialTheme.typography.titleMedium)
                                 Text("${item.romaji} — ${item.meaning}", style = MaterialTheme.typography.bodyMedium)
                                 Text(item.topic, style = MaterialTheme.typography.bodySmall)
                                 item.example?.let { ex ->
@@ -93,7 +95,7 @@ fun LearnScreen(onTraceKana: (Int) -> Unit, vm: LearnViewModel = viewModel()) {
                     items(LearnFilters.kanji(state.kanjiList, state.query)) { item ->
                         Card(modifier = Modifier.fillMaxWidth()) {
                             Column(modifier = Modifier.padding(10.dp)) {
-                                Text("${item.character}  ${item.meanings.joinToString("; ")}", style = MaterialTheme.typography.titleMedium)
+                                Text("${tick(item.id)}${item.character}  ${item.meanings.joinToString("; ")}", style = MaterialTheme.typography.titleMedium)
                                 Text("On: ${item.onyomi.joinToString("、")}  Kun: ${item.kunyomi.joinToString("、")}", style = MaterialTheme.typography.bodySmall)
                                 item.exampleWords.firstOrNull()?.let { Text("${it.word} 【${it.kana}】 ${it.meaning}", style = MaterialTheme.typography.bodySmall) }
                             }
@@ -104,7 +106,7 @@ fun LearnScreen(onTraceKana: (Int) -> Unit, vm: LearnViewModel = viewModel()) {
                     items(LearnFilters.grammar(state.grammar, state.query)) { item ->
                         Card(modifier = Modifier.fillMaxWidth()) {
                             Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text("${item.pattern} — ${item.tags.joinToString("/")}", style = MaterialTheme.typography.titleMedium)
+                                Text("${tick(item.id)}${item.pattern} — ${item.tags.joinToString("/")}", style = MaterialTheme.typography.titleMedium)
                                 Text(item.meaning)
                                 Text(item.formation, style = MaterialTheme.typography.bodySmall)
                                 item.examples.forEach { ex ->

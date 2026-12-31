@@ -9,6 +9,8 @@ import com.example.n5study.data.KanjiItem
 import com.example.n5study.data.GrammarItem
 import com.example.n5study.data.LearnRepository
 import com.example.n5study.data.VocabItem
+import com.example.n5study.data.progress.ProgressSnapshot
+import com.example.n5study.data.progress.ProgressStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -29,6 +31,7 @@ class LearnViewModel(app: Application) : AndroidViewModel(app) {
         val vocab: List<VocabItem> = emptyList(),
         val kanjiList: List<KanjiItem> = emptyList(),
         val grammar: List<GrammarItem> = emptyList(),
+        val snapshot: ProgressSnapshot? = null,
     )
 
     private val _state = MutableStateFlow(UiState())
@@ -40,12 +43,16 @@ class LearnViewModel(app: Application) : AndroidViewModel(app) {
             val vocab = LearnRepository.vocab(app)
             val kanji = LearnRepository.kanji(app)
             val grammar = LearnRepository.grammar(app)
+            val snapshot = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                ProgressStore(app).load()
+            }
             _state.value = UiState(
                 loading = false,
                 kana = kanaData.items,
                 vocab = vocab,
                 kanjiList = kanji,
                 grammar = grammar,
+                snapshot = snapshot,
             )
         }
     }

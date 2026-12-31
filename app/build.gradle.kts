@@ -45,4 +45,6 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
 
     testImplementation("junit:junit:4.13.2")
+    // Real org.json for JVM unit tests; the platform stub throws when parsed.
+    testImplementation("org.json:json:20240303")
 }
