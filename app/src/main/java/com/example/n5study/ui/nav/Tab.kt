@@ -15,4 +15,5 @@ object Routes {
     const val FLASHCARDS = "flashcards"
     const val GRAMMAR_DRILL = "grammar-drill"
     const val READING = "reading"
+    const val LISTENING = "listening"
 }
