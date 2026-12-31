@@ -14,4 +14,5 @@ object Routes {
     const val KANA_TRACE = "kana-trace"
     const val FLASHCARDS = "flashcards"
     const val GRAMMAR_DRILL = "grammar-drill"
+    const val READING = "reading"
 }

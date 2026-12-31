@@ -33,6 +33,7 @@ import com.example.n5study.ui.screens.learn.LearnScreen
 import com.example.n5study.ui.screens.practice.FlashcardsScreen
 import com.example.n5study.ui.screens.practice.GrammarDrillScreen
 import com.example.n5study.ui.screens.practice.KanaTraceScreen
+import com.example.n5study.ui.screens.practice.ReadingScreen
 
 @Composable
 fun AppRoot() {
@@ -76,6 +77,7 @@ fun AppRoot() {
                     onOpenKanaTrace = { navController.navigate("${Routes.KANA_TRACE}/-1") },
                     onOpenFlashcards = { navController.navigate(Routes.FLASHCARDS) },
                     onOpenGrammarDrill = { navController.navigate(Routes.GRAMMAR_DRILL) },
+                    onOpenReading = { navController.navigate(Routes.READING) },
                 )
             }
             composable(Tab.TEST.route) { TestScreen() }
@@ -83,6 +85,7 @@ fun AppRoot() {
             composable(Routes.SETTINGS) { SettingsScreen() }
             composable(Routes.FLASHCARDS) { FlashcardsScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.GRAMMAR_DRILL) { GrammarDrillScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.READING) { ReadingScreen(onBack = { navController.popBackStack() }) }
             composable("${Routes.KANA_TRACE}/{index}", arguments = listOf(navArgument("index") { type = NavType.IntType; defaultValue = -1 })) {
                 KanaTraceScreen(
                     initialIndex = it.arguments?.getInt("index") ?: -1,
