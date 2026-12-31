@@ -43,9 +43,13 @@ private val DarkColors = darkColorScheme(
 private val AppTypography = Typography()
 
 @Composable
-fun N5Theme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+fun N5Theme(
+    @Suppress("UNUSED_PARAMETER") darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    // Always light — the tracing screen and all other screens use the light palette.
     MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
+        colorScheme = LightColors,
         typography = AppTypography,
         content = content,
     )
