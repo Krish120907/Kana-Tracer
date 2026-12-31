@@ -1,0 +1,596 @@
+[
+  {
+    "setId": "mock-set-1",
+    "title": "Mock Test 1",
+    "timeLimitMinutes": 90,
+    "questions": [
+      {
+        "id": "ms1-v01", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「山」のよみかたはどれですか。",
+        "choices": ["かわ", "やま", "もり", "うみ"], "answerIndex": 1,
+        "explanation": "山 = やま (mountain).", "itemIds": ["kanji-yama"], "reviewed": false
+      },
+      {
+        "id": "ms1-v02", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「日本語」のよみかたはどれですか。",
+        "choices": ["にほんご", "にっぽんごう", "にほんこ", "にっぽんご"], "answerIndex": 0,
+        "explanation": "日本語 = にほんご (Japanese language).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-v03", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「大学」のよみかたはどれですか。",
+        "choices": ["たいがく", "だいがく", "おおがく", "おおまなぶ"], "answerIndex": 1,
+        "explanation": "大学 = だいがく (university).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-v04", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「水曜日」のよみかたはどれですか。",
+        "choices": ["かようび", "もくようび", "すいようび", "どようび"], "answerIndex": 2,
+        "explanation": "水曜日 = すいようび (Wednesday).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-v05", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「今年」のよみかたはどれですか。",
+        "choices": ["ことし", "きねん", "こんとし", "いまとし"], "answerIndex": 0,
+        "explanation": "今年 = ことし (this year).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-v06", "section": "vocabulary", "subtype": "orthography",
+        "prompt": "「でんわ」をかんじでかくとどれですか。",
+        "choices": ["電和", "電話", "伝話", "伝和"], "answerIndex": 1,
+        "explanation": "電話 = でんわ (telephone).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-v07", "section": "vocabulary", "subtype": "orthography",
+        "prompt": "「じかん」をかんじでかくとどれですか。",
+        "choices": ["持間", "時間", "時館", "寺間"], "answerIndex": 1,
+        "explanation": "時間 = じかん (time).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-v08", "section": "vocabulary", "subtype": "word-in-context",
+        "prompt": "まいあさ七時に（　）。",
+        "choices": ["おきます", "ねます", "かえります", "あびます"], "answerIndex": 0,
+        "explanation": "毎朝起きる = wake up every morning.", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-v09", "section": "vocabulary", "subtype": "word-in-context",
+        "prompt": "このリンゴは（　）て、おいしいです。",
+        "choices": ["たかく", "あまく", "はやく", "おおきく"], "answerIndex": 1,
+        "explanation": "甘い = sweet; natural with おいしい.", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-v10", "section": "vocabulary", "subtype": "paraphrase",
+        "prompt": "「しごとをする」とほぼおなじいみはどれですか。",
+        "choices": ["はたらく", "あそぶ", "やすむ", "ねる"], "answerIndex": 0,
+        "explanation": "働く = to work, same meaning as 仕事をする.", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-g01", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "わたしは毎日コーヒー（　）のみます。",
+        "choices": ["が", "を", "に", "で"], "answerIndex": 1,
+        "explanation": "Direct object marker を with 飲みます.", "itemIds": ["grammar-o"], "reviewed": false
+      },
+      {
+        "id": "ms1-g02", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "えき（　）ちかくにスーパーがあります。",
+        "choices": ["が", "を", "の", "に"], "answerIndex": 2,
+        "explanation": "の connects two nouns: えきのちかく = near the station.", "itemIds": ["grammar-no"], "reviewed": false
+      },
+      {
+        "id": "ms1-g03", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "子どものとき、よく公園（　）あそびました。",
+        "choices": ["を", "で", "に", "から"], "answerIndex": 1,
+        "explanation": "で marks the place of an action.", "itemIds": ["grammar-de-place"], "reviewed": false
+      },
+      {
+        "id": "ms1-g04", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "山田さんは今東京（　）います。",
+        "choices": ["を", "で", "に", "へ"], "answerIndex": 2,
+        "explanation": "に with いる marks the place of existence.", "itemIds": ["grammar-ni-location"], "reviewed": false
+      },
+      {
+        "id": "ms1-g05", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "この仕事は三時間（　）かかります。",
+        "choices": ["ぐらい", "より", "ごろ", "から"], "answerIndex": 0,
+        "explanation": "くらい／ぐらい marks an approximate duration.", "itemIds": ["grammar-kurai-gurai"], "reviewed": false
+      },
+      {
+        "id": "ms1-g06", "section": "grammar", "subtype": "sentence-order",
+        "prompt": "正しい語順はどれですか。 ★ に入るのは？　毎日＿＿★＿＿＿。",
+        "choices": ["牛乳を / 飲みます / コップ一杯の", "コップ一杯の / 牛乳を / 飲みます", "飲みます / 牛乳を / コップ一杯の", "牛乳を / コップ一杯の / 飲みます"], "answerIndex": 1,
+        "explanation": "毎日コップ一杯の牛乳を飲みます。 Object before verb.", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-g07", "section": "grammar", "subtype": "text-grammar",
+        "prompt": "友だちは先月日本に来（　）。今、東京に住んでいます。",
+        "choices": ["ます", "ました", "ません", "ましょう"], "answerIndex": 1,
+        "explanation": "先月 (last month) requires past tense ました.", "itemIds": ["grammar-mashita"], "reviewed": false
+      },
+      {
+        "id": "ms1-g08", "section": "grammar", "subtype": "text-grammar",
+        "prompt": "あしたは雨が降る（　）。かさを持っていってください。",
+        "choices": ["でしょう", "でした", "です", "でしょうか"], "answerIndex": 0,
+        "explanation": "でしょう expresses conjecture about tomorrow's weather.", "itemIds": ["grammar-deshou"], "reviewed": false
+      },
+      {
+        "id": "ms1-r01", "section": "reading", "subtype": "short-passage",
+        "passage": "たなかさんはまいあさろくじにおきます。シャワーをあびてから、あさごはんをたべます。それから、じてんしゃでかいしゃにいきます。かいしゃはいえからじゅっぷんのところにあります。",
+        "prompt": "たなかさんはどうやってかいしゃにいきますか。",
+        "choices": ["あるいていきます", "バスでいきます", "じてんしゃでいきます", "でんしゃでいきます"], "answerIndex": 2,
+        "explanation": "文中に「じてんしゃでかいしゃにいきます」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-r02", "section": "reading", "subtype": "short-passage",
+        "passage": "たなかさんはまいあさろくじにおきます。シャワーをあびてから、あさごはんをたべます。それから、じてんしゃでかいしゃにいきます。かいしゃはいえからじゅっぷんのところにあります。",
+        "prompt": "いえからかいしゃまでどのくらいかかりますか。",
+        "choices": ["ごふん", "じゅっぷん", "にじゅっぷん", "さんじゅっぷん"], "answerIndex": 1,
+        "explanation": "文中に「いえからじゅっぷんのところにあります」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-r03", "section": "reading", "subtype": "mid-passage",
+        "passage": "きのうはともだちのたんじょうびでした。いっしょにレストランでゆうしょくをたべました。たべたあとで、ケーキをたべました。ともだちはとてもよろこんでいました。わたしもたのしかったです。",
+        "prompt": "きのうはなにがありましたか。",
+        "choices": ["しごとのパーティー", "ともだちのたんじょうびのお祝い", "かぞくのあつまり", "がっこうのそつぎょう式"], "answerIndex": 1,
+        "explanation": "文中に「ともだちのたんじょうびでした」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-r04", "section": "reading", "subtype": "mid-passage",
+        "passage": "きのうはともだちのたんじょうびでした。いっしょにレストランでゆうしょくをたべました。たべたあとで、ケーキをたべました。ともだちはとてもよろこんでいました。わたしもたのしかったです。",
+        "prompt": "たべたあとでなにをしましたか。",
+        "choices": ["えいがをみました", "うたをうたいました", "ケーキをたべました", "うちにかえりました"], "answerIndex": 2,
+        "explanation": "文中に「たべたあとで、ケーキをたべました」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-r05", "section": "reading", "subtype": "information-retrieval",
+        "passage": "スポーツクラブのあんない\n月曜日〜金曜日：ごぜん8じ〜ごご10じ\n土曜日・日曜日：ごぜん9じ〜ごご6じ\n入会金：5000円　月会費：3000円\n体験レッスン（1回）：無料",
+        "prompt": "このスポーツクラブの土曜日のかいじかんはいつですか。",
+        "choices": ["ごぜん8じ〜ごご10じ", "ごぜん9じ〜ごご10じ", "ごぜん8じ〜ごご6じ", "ごぜん9じ〜ごご6じ"], "answerIndex": 3,
+        "explanation": "あんないに「土曜日・日曜日：ごぜん9じ〜ごご6じ」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-l01", "section": "listening", "subtype": "task",
+        "audioScript": "すみません、このバスはとうきょうえきにとまりますか。いいえ、このバスはしんじゅく止まりです。とうきょうえきへはあのバスにのってください。",
+        "speakerPitches": [1.0, 1.3],
+        "prompt": "とうきょうえきへいくには、どのバスにのりますか。",
+        "choices": ["このバス", "あのバス", "つぎのバス", "タクシー"], "answerIndex": 1,
+        "explanation": "「とうきょうえきへはあのバスにのってください」と言いました。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-l02", "section": "listening", "subtype": "key-point",
+        "audioScript": "あしたのじゅぎょうはごご一じからよじまでです。きょうしつはにかいのにじゅうさんばんです。",
+        "speakerPitches": [1.0],
+        "prompt": "じゅぎょうはなんじからですか。",
+        "choices": ["ごぜん一じ", "ごご一じ", "ごご二じ", "ごご四じ"], "answerIndex": 1,
+        "explanation": "「ごご一じからよじまで」と言いました。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-l03", "section": "listening", "subtype": "key-point",
+        "audioScript": "たなかさんはまいにちあさごはんをたべます。ふつうはパンですが、どようびはごはんとみそしるをたべます。",
+        "speakerPitches": [1.0],
+        "prompt": "たなかさんはどようびにあさごはんになにをたべますか。",
+        "choices": ["パン", "ごはんとみそしる", "シリアル", "たまごとトースト"], "answerIndex": 1,
+        "explanation": "「どようびはごはんとみそしるをたべます」と言いました。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-l04", "section": "listening", "subtype": "quick-response",
+        "audioScript": "おなまえはなんですか。",
+        "speakerPitches": [1.0],
+        "prompt": "なんといいますか。",
+        "choices": ["〇〇と申します。", "よろしくおねがいします。", "はじめまして。"], "answerIndex": 0,
+        "explanation": "名前をきかれたら「〇〇と申します」と答えます。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-l05", "section": "listening", "subtype": "quick-response",
+        "audioScript": "いってきます。",
+        "speakerPitches": [1.2],
+        "prompt": "なんといいますか。",
+        "choices": ["おかえりなさい。", "いってらっしゃい。", "ただいま。"], "answerIndex": 1,
+        "explanation": "「いってきます」に対しては「いってらっしゃい」と返します。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms1-l06", "section": "listening", "subtype": "quick-response",
+        "audioScript": "しつれいします。",
+        "speakerPitches": [1.0],
+        "prompt": "なんといいますか。",
+        "choices": ["どうぞ。", "おねがいします。", "いいえ。"], "answerIndex": 0,
+        "explanation": "「しつれいします」に対しては「どうぞ」と部屋に入るのを許可します。", "itemIds": [], "reviewed": false
+      }
+    ]
+  },
+  {
+    "setId": "mock-set-2",
+    "title": "Mock Test 2",
+    "timeLimitMinutes": 90,
+    "questions": [
+      {
+        "id": "ms2-v01", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「入口」のよみかたはどれですか。",
+        "choices": ["いりぐち", "でぐち", "にゅうこう", "にゅうぐち"], "answerIndex": 0,
+        "explanation": "入口 = いりぐち (entrance).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-v02", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「何時」のよみかたはどれですか。",
+        "choices": ["なんじかん", "なにとき", "なんじ", "なにじ"], "answerIndex": 2,
+        "explanation": "何時 = なんじ (what time).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-v03", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「外国人」のよみかたはどれですか。",
+        "choices": ["そとくにひと", "がいこくじん", "がいこくひと", "そとくにじん"], "answerIndex": 1,
+        "explanation": "外国人 = がいこくじん (foreigner).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-v04", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「先週」のよみかたはどれですか。",
+        "choices": ["せんしゅう", "さきしゅう", "まえしゅう", "ぜんしゅう"], "answerIndex": 0,
+        "explanation": "先週 = せんしゅう (last week).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-v05", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「右手」のよみかたはどれですか。",
+        "choices": ["みぎて", "ゆうしゅ", "みぎしゅ", "うしゅ"], "answerIndex": 0,
+        "explanation": "右手 = みぎて (right hand).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-v06", "section": "vocabulary", "subtype": "orthography",
+        "prompt": "「かいしゃ」をかんじでかくとどれですか。",
+        "choices": ["会社", "会者", "回社", "快社"], "answerIndex": 0,
+        "explanation": "会社 = かいしゃ (company).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-v07", "section": "vocabulary", "subtype": "orthography",
+        "prompt": "「ひこうき」をかんじでかくとどれですか。",
+        "choices": ["飛行機", "非行機", "飛工機", "非工機"], "answerIndex": 0,
+        "explanation": "飛行機 = ひこうき (airplane).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-v08", "section": "vocabulary", "subtype": "word-in-context",
+        "prompt": "このかばんはとても（　）です。五万円もします。",
+        "choices": ["やすい", "たかい", "おおきい", "ちいさい"], "answerIndex": 1,
+        "explanation": "五万円 is expensive, so 高い is natural.", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-v09", "section": "vocabulary", "subtype": "word-in-context",
+        "prompt": "かぜをひいたので、くすりを（　）。",
+        "choices": ["のみました", "たべました", "かきました", "よみました"], "answerIndex": 0,
+        "explanation": "薬を飲む = take medicine.", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-v10", "section": "vocabulary", "subtype": "paraphrase",
+        "prompt": "「うれしい」とほぼおなじいみはどれですか。",
+        "choices": ["かなしい", "こわい", "たのしい気持ち", "いたい"], "answerIndex": 2,
+        "explanation": "嬉しい = happy/joyful, closest to 楽しい気持ち.", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-g01", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "このバス（　）空港まで行きますか。",
+        "choices": ["が", "は", "を", "で"], "answerIndex": 1,
+        "explanation": "は marks the topic: このバスは…", "itemIds": ["grammar-wa"], "reviewed": false
+      },
+      {
+        "id": "ms2-g02", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "七時（　）電車に乗ります。",
+        "choices": ["を", "で", "に", "と"], "answerIndex": 2,
+        "explanation": "に marks a specific time.", "itemIds": ["grammar-ni-time"], "reviewed": false
+      },
+      {
+        "id": "ms2-g03", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "あには大学（　）に行きます。",
+        "choices": ["が", "を", "に", "と"], "answerIndex": 2,
+        "explanation": "に marks destination with 行く.", "itemIds": ["grammar-ni-destination"], "reviewed": false
+      },
+      {
+        "id": "ms2-g04", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "日本語（　）英語（　）どちらが難しいですか。",
+        "choices": ["が / が", "と / と", "か / か", "は / は"], "answerIndex": 1,
+        "explanation": "〜と〜とどちらが compares two things.", "itemIds": ["grammar-to-to-dochira-ga"], "reviewed": false
+      },
+      {
+        "id": "ms2-g05", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "かぜをひいたので、学校を休（　）。",
+        "choices": ["みます", "みました", "んでいます", "まない"], "answerIndex": 1,
+        "explanation": "Past tense ました because the action is completed.", "itemIds": ["grammar-mashita"], "reviewed": false
+      },
+      {
+        "id": "ms2-g06", "section": "grammar", "subtype": "sentence-order",
+        "prompt": "正しい語順はどれですか。",
+        "choices": ["図書館で / 本を / 昨日 / 借りました", "昨日 / 図書館で / 本を / 借りました", "本を / 昨日 / 図書館で / 借りました", "借りました / 昨日 / 図書館で / 本を"], "answerIndex": 1,
+        "explanation": "昨日（時）→図書館で（場所）→本を（目的語）→借りました。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-g07", "section": "grammar", "subtype": "text-grammar",
+        "prompt": "ちちはまいにちはたら（　）います。しごとがすきです。",
+        "choices": ["き", "いて", "いて", "って"], "answerIndex": 2,
+        "explanation": "働いている = is working (ongoing state). 働く→働いて.", "itemIds": ["grammar-te-iru"], "reviewed": false
+      },
+      {
+        "id": "ms2-g08", "section": "grammar", "subtype": "text-grammar",
+        "prompt": "ここでたばこを吸（　）。",
+        "choices": ["ってください", "ってもいいです", "ってはいけません", "いましょう"], "answerIndex": 2,
+        "explanation": "〜てはいけません = must not (prohibition).", "itemIds": ["grammar-te-wa-ikenai"], "reviewed": false
+      },
+      {
+        "id": "ms2-r01", "section": "reading", "subtype": "short-passage",
+        "passage": "山本さんはたんじょうびに家族からプレゼントをもらいました。おかあさんからは本を、おとうさんからはぼうしをもらいました。いちばんうれしかったのは、いもうとからもらったてがみでした。",
+        "prompt": "山本さんがいちばんうれしかったプレゼントはなんですか。",
+        "choices": ["本", "ぼうし", "てがみ", "おかし"], "answerIndex": 2,
+        "explanation": "文中に「いちばんうれしかったのは、いもうとからもらったてがみでした」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-r02", "section": "reading", "subtype": "short-passage",
+        "passage": "山本さんはたんじょうびに家族からプレゼントをもらいました。おかあさんからは本を、おとうさんからはぼうしをもらいました。いちばんうれしかったのは、いもうとからもらったてがみでした。",
+        "prompt": "おとうさんからもらったプレゼントはなんですか。",
+        "choices": ["本", "ぼうし", "てがみ", "くつ"], "answerIndex": 1,
+        "explanation": "文中に「おとうさんからはぼうしをもらいました」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-r03", "section": "reading", "subtype": "mid-passage",
+        "passage": "スズキさんはりょうりがとくいです。まいしゅうどようびに、かぞくのためにゆうしょくをつくります。きのうはカレーをつくりました。こどもたちはとてもよろこんでたくさんたべました。",
+        "prompt": "スズキさんはまいしゅういつりょうりをしますか。",
+        "choices": ["まいにち", "どようびとにちようび", "どようび", "きんようび"], "answerIndex": 2,
+        "explanation": "文中に「まいしゅうどようびに…ゆうしょくをつくります」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-r04", "section": "reading", "subtype": "mid-passage",
+        "passage": "スズキさんはりょうりがとくいです。まいしゅうどようびに、かぞくのためにゆうしょくをつくります。きのうはカレーをつくりました。こどもたちはとてもよろこんでたくさんたべました。",
+        "prompt": "きのうのゆうしょくはなんでしたか。",
+        "choices": ["すし", "ラーメン", "カレー", "てんぷら"], "answerIndex": 2,
+        "explanation": "文中に「きのうはカレーをつくりました」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-r05", "section": "reading", "subtype": "information-retrieval",
+        "passage": "えいご教室のお知らせ\n日時：毎週月曜日と水曜日、午後七時〜九時\n場所：市民センター三階\n参加費：一回五百円\n申し込み：メールで受け付けています。",
+        "prompt": "えいご教室はどこで行われますか。",
+        "choices": ["市民センター一階", "市民センター二階", "市民センター三階", "市民センター四階"], "answerIndex": 2,
+        "explanation": "お知らせに「市民センター三階」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-l01", "section": "listening", "subtype": "task",
+        "audioScript": "すみません、このちかてつはうえのえきにとまりますか。はい、つぎのえきがうえのです。",
+        "speakerPitches": [1.0, 1.3],
+        "prompt": "うえのえきはどこですか。",
+        "choices": ["このえき", "つぎのえき", "二つ先のえき", "終点"], "answerIndex": 1,
+        "explanation": "「つぎのえきがうえのです」と言いました。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-l02", "section": "listening", "subtype": "key-point",
+        "audioScript": "きょうのてんきよほうです。きょうはいちにちはれですが、ゆうがたからくもるでしょう。きおんはさむくなりますので、うわぎをもっていってください。",
+        "speakerPitches": [1.0],
+        "prompt": "ゆうがたのてんきはどうなりますか。",
+        "choices": ["はれ", "あめ", "くもり", "ゆき"], "answerIndex": 2,
+        "explanation": "「ゆうがたからくもるでしょう」と言いました。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-l03", "section": "listening", "subtype": "key-point",
+        "audioScript": "いまからとしょかんのへいかんじかんをおしらせします。へいじつはごごはちじ、どようびはごごろくじにへいかんします。にちようびはおやすみです。",
+        "speakerPitches": [1.0],
+        "prompt": "としょかんはどようびはなんじにしまりますか。",
+        "choices": ["ごご四じ", "ごご六じ", "ごご七じ", "ごご八じ"], "answerIndex": 1,
+        "explanation": "「どようびはごごろくじにへいかんします」と言いました。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-l04", "section": "listening", "subtype": "quick-response",
+        "audioScript": "たなかさんはいますか。",
+        "speakerPitches": [1.0],
+        "prompt": "たなかさんがいないとき、なんといいますか。",
+        "choices": ["はい、おります。", "少々おまちください。", "ただいませきをはずしております。"], "answerIndex": 2,
+        "explanation": "席を外しているときは「ただいませきをはずしております」と伝えます。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-l05", "section": "listening", "subtype": "quick-response",
+        "audioScript": "ありがとうございました。またきてください。",
+        "speakerPitches": [1.3],
+        "prompt": "なんといいますか。",
+        "choices": ["おじゃまします。", "はい、またきます。", "よろしくおねがいします。"], "answerIndex": 1,
+        "explanation": "また来てくださいと言われたら「はい、またきます」と自然に返します。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms2-l06", "section": "listening", "subtype": "quick-response",
+        "audioScript": "おてあらいはどこですか。",
+        "speakerPitches": [1.0],
+        "prompt": "なんといいますか。",
+        "choices": ["あちらです。", "どうぞ。", "いいえ、ちがいます。"], "answerIndex": 0,
+        "explanation": "場所を案内するときは「あちらです」と言います。", "itemIds": [], "reviewed": false
+      }
+    ]
+  },
+  {
+    "setId": "mock-set-3",
+    "title": "Mock Test 3",
+    "timeLimitMinutes": 90,
+    "questions": [
+      {
+        "id": "ms3-v01", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「毎月」のよみかたはどれですか。",
+        "choices": ["まいつき", "まいげつ", "まいつきかん", "まいがつ"], "answerIndex": 0,
+        "explanation": "毎月 = まいつき (every month).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-v02", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「出口」のよみかたはどれですか。",
+        "choices": ["いりぐち", "でぐち", "しゅつこう", "でこ"], "answerIndex": 1,
+        "explanation": "出口 = でぐち (exit).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-v03", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「小学生」のよみかたはどれですか。",
+        "choices": ["しょうがくせい", "こがくせい", "しょうがくしょう", "こがくしょう"], "answerIndex": 0,
+        "explanation": "小学生 = しょうがくせい (elementary school student).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-v04", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「東西南北」の中で「みなみ」はどれですか。",
+        "choices": ["東", "西", "南", "北"], "answerIndex": 2,
+        "explanation": "南 = みなみ (south).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-v05", "section": "vocabulary", "subtype": "kanji-reading",
+        "prompt": "「後ろ」のよみかたはどれですか。",
+        "choices": ["まえ", "よこ", "うしろ", "うえ"], "answerIndex": 2,
+        "explanation": "後ろ = うしろ (behind).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-v06", "section": "vocabulary", "subtype": "orthography",
+        "prompt": "「びょういん」をかんじでかくとどれですか。",
+        "choices": ["美容院", "病院", "病医院", "美院"], "answerIndex": 1,
+        "explanation": "病院 = びょういん (hospital).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-v07", "section": "vocabulary", "subtype": "orthography",
+        "prompt": "「しんぶん」をかんじでかくとどれですか。",
+        "choices": ["真聞", "新聞", "新文", "真文"], "answerIndex": 1,
+        "explanation": "新聞 = しんぶん (newspaper).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-v08", "section": "vocabulary", "subtype": "word-in-context",
+        "prompt": "かれはせが（　）。バスケットボールのせんしゅです。",
+        "choices": ["たかいです", "ひくいです", "おおきいです", "ちいさいです"], "answerIndex": 0,
+        "explanation": "背が高い = tall; natural for a basketball player.", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-v09", "section": "vocabulary", "subtype": "word-in-context",
+        "prompt": "このもんだいはむずかしくて、（　）わかりません。",
+        "choices": ["ぜんぜん", "とても", "もう", "まだ"], "answerIndex": 0,
+        "explanation": "全然〜ない = not at all; pairs with negative form.", "itemIds": ["grammar-zenzen-nai"], "reviewed": false
+      },
+      {
+        "id": "ms3-v10", "section": "vocabulary", "subtype": "paraphrase",
+        "prompt": "「大きいスーツケース」とほぼおなじいみはどれですか。",
+        "choices": ["小さいかばん", "重いかばん", "かさばるりょこうかばん", "かるいリュック"], "answerIndex": 2,
+        "explanation": "大きいスーツケース ≈ かさばる旅行かばん (bulky travel bag).", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-g01", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "このケーキは山田さん（　）つくりました。",
+        "choices": ["が", "を", "に", "の"], "answerIndex": 0,
+        "explanation": "が marks the subject doing the action.", "itemIds": ["grammar-ga-subject"], "reviewed": false
+      },
+      {
+        "id": "ms3-g02", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "毎週月曜日（　）金曜日まで働きます。",
+        "choices": ["を", "が", "から", "に"], "answerIndex": 2,
+        "explanation": "から…まで = from … to.", "itemIds": ["grammar-kara-from"], "reviewed": false
+      },
+      {
+        "id": "ms3-g03", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "友だちと話（　）、電車に乗りました。",
+        "choices": ["しながら", "してから", "したあとで", "したので"], "answerIndex": 0,
+        "explanation": "〜ながら = while doing something simultaneously.", "itemIds": ["grammar-nagara"], "reviewed": false
+      },
+      {
+        "id": "ms3-g04", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "まだ宿題をし（　）。",
+        "choices": ["ています", "てありません", "ていません", "てはいけません"], "answerIndex": 2,
+        "explanation": "まだ〜ていない = haven't done yet.", "itemIds": ["grammar-mada-te-inai"], "reviewed": false
+      },
+      {
+        "id": "ms3-g05", "section": "grammar", "subtype": "grammar-form",
+        "prompt": "日本語が上手（　）なりたいです。",
+        "choices": ["く", "に", "の", "が"], "answerIndex": 1,
+        "explanation": "〜になる for な-adjectives: 上手になる.", "itemIds": ["grammar-ku-naru-ni-naru"], "reviewed": false
+      },
+      {
+        "id": "ms3-g06", "section": "grammar", "subtype": "sentence-order",
+        "prompt": "正しい語順はどれですか。",
+        "choices": ["明日 / 映画を / 友だちと / 見に行きます", "友だちと / 明日 / 見に行きます / 映画を", "見に行きます / 明日 / 友だちと / 映画を", "映画を / 友だちと / 明日 / 見に行きます"], "answerIndex": 0,
+        "explanation": "明日（時）→友だちと（共に）→映画を→見に行きます。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-g07", "section": "grammar", "subtype": "text-grammar",
+        "prompt": "ここは図書館ですから、しずか（　）ください。",
+        "choices": ["にして", "くして", "にしなくて", "でして"], "answerIndex": 0,
+        "explanation": "静か（な-adj）→静かにする = to make quiet. 静かにしてください.", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-g08", "section": "grammar", "subtype": "text-grammar",
+        "prompt": "かれは日本語（　）英語（　）話せます。",
+        "choices": ["が / は", "も / も", "と / と", "か / か"], "answerIndex": 1,
+        "explanation": "〜も〜も = both … and …", "itemIds": ["grammar-mo"], "reviewed": false
+      },
+      {
+        "id": "ms3-r01", "section": "reading", "subtype": "short-passage",
+        "passage": "マリアさんはブラジル出身の留学生です。日本に来て半年になります。はじめは日本語がむずかしくてこまりましたが、今はすこし話せるようになりました。将来は日本の会社でしごとをしたいと思っています。",
+        "prompt": "マリアさんはいつから日本にいますか。",
+        "choices": ["一か月前", "三か月前", "半年前", "一年前"], "answerIndex": 2,
+        "explanation": "文中に「日本に来て半年になります」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-r02", "section": "reading", "subtype": "short-passage",
+        "passage": "マリアさんはブラジル出身の留学生です。日本に来て半年になります。はじめは日本語がむずかしくてこまりましたが、今はすこし話せるようになりました。将来は日本の会社でしごとをしたいと思っています。",
+        "prompt": "マリアさんの将来のゆめはなんですか。",
+        "choices": ["日本語の先生になること", "日本の会社でしごとをすること", "ブラジルに帰ること", "大学院に行くこと"], "answerIndex": 1,
+        "explanation": "文中に「日本の会社でしごとをしたいと思っています」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-r03", "section": "reading", "subtype": "mid-passage",
+        "passage": "来週、わたしのクラスでパーティーをします。先生もきてくださいます。みんなで料理を持ってきます。わたしはすしをつくります。たなかさんはケーキを、やまもとさんはサラダをもってきます。",
+        "prompt": "たなかさんはパーティーに何を持ってきますか。",
+        "choices": ["すし", "ケーキ", "サラダ", "のみもの"], "answerIndex": 1,
+        "explanation": "文中に「たなかさんはケーキを…もってきます」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-r04", "section": "reading", "subtype": "mid-passage",
+        "passage": "来週、わたしのクラスでパーティーをします。先生もきてくださいます。みんなで料理を持ってきます。わたしはすしをつくります。たなかさんはケーキを、やまもとさんはサラダをもってきます。",
+        "prompt": "このパーティーはどこでしますか。",
+        "choices": ["たなかさんのうち", "レストラン", "クラスの教室", "こうえん"], "answerIndex": 2,
+        "explanation": "文中に「わたしのクラスでパーティーをします」とあります。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-r05", "section": "reading", "subtype": "information-retrieval",
+        "passage": "バスのじかんひょう（Aえき→Bえき）\n平日：7:00 / 8:30 / 10:00 / 12:00 / 15:00 / 18:00\n土日祝：9:00 / 12:00 / 15:00 / 18:00\n所要時間：約25分\n料金：大人200円 / 子ども100円",
+        "prompt": "土曜日の午前中、このバスはなんじにでますか。（全部えらんでください）",
+        "choices": ["7:00と8:30", "9:00のみ", "7:00と9:00", "8:30と9:00"], "answerIndex": 1,
+        "explanation": "土日は「9:00 / 12:00 / 15:00 / 18:00」なので、午前中は9:00のみです。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-l01", "section": "listening", "subtype": "task",
+        "audioScript": "あのう、この書類にじゅうしょとなまえをかいてください。それからここにはんこをおしてください。はんこがないばあいはサインでもいいです。",
+        "speakerPitches": [1.3],
+        "prompt": "はんこがないとき、どうしますか。",
+        "choices": ["書類をまた来て出します", "サインをします", "写真をはります", "スタンプをおします"], "answerIndex": 1,
+        "explanation": "「はんこがないばあいはサインでもいいです」と言いました。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-l02", "section": "listening", "subtype": "key-point",
+        "audioScript": "うえのどうぶつえんのごあんないです。かいえんじかんはごぜんくじからごごよじはんまでです。にゅうえんりょうはおとなごひゃくえん、こどもは百円です。",
+        "speakerPitches": [1.0],
+        "prompt": "どうぶつえんはなんじにしまりますか。",
+        "choices": ["ごご三じ", "ごご四じ", "ごご四じはん", "ごごごじ"], "answerIndex": 2,
+        "explanation": "「ごごよじはんまでです」と言いました。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-l03", "section": "listening", "subtype": "key-point",
+        "audioScript": "えきのまえにあたらしいカフェがオープンしました。コーヒーは三百円からあります。ランチタイムはひゃくえんびきになります。",
+        "speakerPitches": [1.0],
+        "prompt": "ランチタイムはいくらやすくなりますか。",
+        "choices": ["五十円", "百円", "二百円", "三百円"], "answerIndex": 1,
+        "explanation": "「ひゃくえんびきになります」と言いました。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-l04", "section": "listening", "subtype": "quick-response",
+        "audioScript": "おかえりなさい。",
+        "speakerPitches": [1.3],
+        "prompt": "なんといいますか。",
+        "choices": ["いってきます。", "ただいま。", "おはようございます。"], "answerIndex": 1,
+        "explanation": "「おかえりなさい」に対しては「ただいま」と返します。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-l05", "section": "listening", "subtype": "quick-response",
+        "audioScript": "いただきます。",
+        "speakerPitches": [1.0],
+        "prompt": "食事が終わったとき、なんといいますか。",
+        "choices": ["ごちそうさまでした。", "いただきます。", "おいしいです。"], "answerIndex": 0,
+        "explanation": "食事の後は「ごちそうさまでした」と言います。", "itemIds": [], "reviewed": false
+      },
+      {
+        "id": "ms3-l06", "section": "listening", "subtype": "quick-response",
+        "audioScript": "今、少しよろしいですか。",
+        "speakerPitches": [1.2],
+        "prompt": "時間があるとき、なんといいますか。",
+        "choices": ["いいえ、けっこうです。", "はい、どうぞ。", "またにしてください。"], "answerIndex": 1,
+        "explanation": "時間があるときは「はい、どうぞ」と言います。", "itemIds": [], "reviewed": false
+      }
+    ]
+  }
+]
