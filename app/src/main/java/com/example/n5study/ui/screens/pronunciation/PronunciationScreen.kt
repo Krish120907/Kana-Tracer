@@ -4,11 +4,15 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,9 +31,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,14 +55,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.n5study.audio.TtsSpeaker
 import com.example.n5study.ui.screens.pronunciation.PronunciationViewModel.MicState
 
 private val BgColor    = Color(0xFFF5F5FF)
 private val CardColor  = Color(0xFFFFFFFF)
 private val CardBorder = Color(0xFFD8D8EC)
-private val ChipBg     = Color(0xFFECECFF)
 private val MicActive  = Color(0xFF3D5AFE)
-private val FlashGreen = Color(0xFF00C853)   // full-screen flash tint
+private val FlashGreen = Color(0xFF00C853)
 private val FlashRed   = Color(0xFFD50000)
 
 @Composable
@@ -66,7 +72,10 @@ fun PronunciationScreen(
 ) {
     val state by vm.state.collectAsState()
     val context = LocalContext.current
+    val speaker = remember { TtsSpeaker(context) }
+    DisposableEffect(Unit) { onDispose { speaker.shutdown() } }
 
+    // ── Permission ────────────────────────────────────────────────────────────
     val permLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted -> if (granted) vm.startListening() }
@@ -78,51 +87,35 @@ fun PronunciationScreen(
         else permLauncher.launch(Manifest.permission.RECORD_AUDIO)
     }
 
-    // ── Card flip on correct ──────────────────────────────────────────────────
-    val isCorrect = state.micState == MicState.CORRECT
+    // ── Animations ────────────────────────────────────────────────────────────
     val rotation by animateFloatAsState(
-        targetValue = if (isCorrect) 360f else 0f,
-        animationSpec = tween(durationMillis = 600, easing = FastOutSlowInEasing),
-        label = "cardFlip",
+        targetValue = if (state.micState == MicState.CORRECT) 360f else 0f,
+        animationSpec = tween(600, easing = FastOutSlowInEasing),
+        label = "flip",
     )
-
-    // ── Full-screen flash alpha ───────────────────────────────────────────────
-    // Animates to 0.18 when CORRECT/WRONG, then the ViewModel resets state so
-    // it fades back to 0 automatically.
     val flashAlpha by animateFloatAsState(
-        targetValue = when (state.micState) {
-            MicState.CORRECT -> 0.18f
-            MicState.WRONG   -> 0.18f
-            else             -> 0f
-        },
-        animationSpec = tween(durationMillis = 250),
-        label = "flashAlpha",
+        targetValue = if (state.micState == MicState.CORRECT || state.micState == MicState.WRONG) 0.16f else 0f,
+        animationSpec = tween(220),
+        label = "flash",
     )
-    val flashColor = when (state.micState) {
-        MicState.CORRECT -> FlashGreen
-        MicState.WRONG   -> FlashRed
-        else             -> FlashGreen   // colour doesn't matter at alpha 0
-    }
+    val flashColor = if (state.micState == MicState.WRONG) FlashRed else FlashGreen
 
-    // ── Mic button colours ────────────────────────────────────────────────────
+    // Mic button appearance
     val micBg = when (state.micState) {
         MicState.LISTENING -> MicActive
         MicState.CORRECT   -> FlashGreen
         MicState.WRONG     -> FlashRed
-        else               -> MaterialTheme.colorScheme.primaryContainer
+        MicState.IDLE      -> MaterialTheme.colorScheme.primaryContainer
     }
-    val micContentColor = when (state.micState) {
-        MicState.IDLE -> MaterialTheme.colorScheme.onPrimaryContainer
-        else          -> Color.White
-    }
+    val micIcon = if (state.micState == MicState.LISTENING) Icons.Filled.Close else Icons.Filled.PlayArrow
+    val micTint = if (state.micState == MicState.IDLE) MaterialTheme.colorScheme.onPrimaryContainer else Color.White
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize()) {
 
-        // ── Main content ──────────────────────────────────────────────────────
         Surface(color = BgColor, modifier = Modifier.fillMaxSize()) {
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxSize()) {
 
-                // Top bar
+                // ── Top bar ───────────────────────────────────────────────────
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -131,31 +124,25 @@ fun PronunciationScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconButton(onClick = { vm.stopListening(); onBack() }) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack, "Back",
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Spacer(Modifier.weight(1f))
-                    Text(
-                        "Pronunciation Drill",
-                        fontSize = 16.sp,
+                    Text("Pronunciation Drill", fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
+                        color = MaterialTheme.colorScheme.onSurface)
                     Spacer(Modifier.weight(1f))
-                    // invisible spacer so title stays centred
-                    Spacer(Modifier.width(48.dp))
+                    Spacer(Modifier.width(48.dp)) // balance the back button
                 }
 
                 Spacer(Modifier.weight(1f))
 
-                // Kana card — no romaji, just the character
+                // ── Kana card ─────────────────────────────────────────────────
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 40.dp)
-                        .height(260.dp)
+                        .height(240.dp)
                         .shadow(8.dp, RoundedCornerShape(24.dp))
                         .clip(RoundedCornerShape(24.dp))
                         .background(CardColor)
@@ -168,20 +155,64 @@ fun PronunciationScreen(
                 ) {
                     Text(
                         text = state.current?.kana ?: "",
-                        fontSize = 112.sp,
+                        fontSize = 108.sp,
                         fontWeight = FontWeight.Light,
                         color = Color(0xFF1A1B22),
-                        lineHeight = 116.sp,
+                        lineHeight = 112.sp,
                     )
+                }
+
+                Spacer(Modifier.height(20.dp))
+
+                // ── Answer reveal ─────────────────────────────────────────────
+                AnimatedVisibility(
+                    visible = state.answerVisible,
+                    enter = fadeIn(tween(200)) + expandVertically(),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = state.current?.romaji?.uppercase() ?: "",
+                            fontSize = 28.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            letterSpacing = 3.sp,
+                        )
+                        Spacer(Modifier.width(16.dp))
+                        // TTS button — plays the pronunciation
+                        FilledTonalButton(
+                            onClick = { state.current?.kana?.let { speaker.speak(it) } },
+                            shape = RoundedCornerShape(12.dp),
+                        ) {
+                            Icon(Icons.Filled.PlayArrow, "Hear", Modifier.size(18.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("Hear", fontSize = 13.sp)
+                        }
+                    }
+                }
+
+                // ── Show Answer button (only when answer is hidden) ───────────
+                AnimatedVisibility(visible = !state.answerVisible) {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        OutlinedButton(
+                            onClick = { vm.showAnswer() },
+                            shape = RoundedCornerShape(12.dp),
+                        ) {
+                            Text("Show Answer", fontSize = 14.sp)
+                        }
+                    }
                 }
 
                 Spacer(Modifier.weight(1f))
 
-                // Mic button
+                // ── Mic button ────────────────────────────────────────────────
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 32.dp),
+                        .padding(bottom = 24.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Box(
@@ -197,29 +228,20 @@ fun PronunciationScreen(
                                 when (state.micState) {
                                     MicState.LISTENING -> vm.stopListening()
                                     MicState.IDLE      -> requestMic()
-                                    else               -> { /* auto-advancing, ignore taps */ }
+                                    else               -> { /* CORRECT/WRONG — auto-advancing */ }
                                 }
                             },
                             modifier = Modifier.size(88.dp),
                         ) {
-                            Icon(
-                                imageVector = if (state.micState == MicState.LISTENING)
-                                    Icons.Filled.Close else Icons.Filled.PlayArrow,
-                                contentDescription = if (state.micState == MicState.LISTENING)
-                                    "Stop" else "Speak",
-                                tint = micContentColor,
-                                modifier = Modifier.size(40.dp),
-                            )
+                            Icon(micIcon, contentDescription = null,
+                                tint = micTint, modifier = Modifier.size(40.dp))
                         }
                     }
                 }
 
-                // Bottom status hint
-                Surface(
-                    color = Color.White,
-                    shadowElevation = 8.dp,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
+                // ── Status bar ────────────────────────────────────────────────
+                Surface(color = Color.White, shadowElevation = 8.dp,
+                    modifier = Modifier.fillMaxWidth()) {
                     Box(
                         modifier = Modifier
                             .navigationBarsPadding()
@@ -247,13 +269,9 @@ fun PronunciationScreen(
             }
         }
 
-        // ── Full-screen colour flash (drawn on top, pointer-transparent) ──────
+        // ── Full-screen flash overlay ─────────────────────────────────────────
         if (flashAlpha > 0f) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(flashColor.copy(alpha = flashAlpha))
-            )
+            Box(Modifier.fillMaxSize().background(flashColor.copy(alpha = flashAlpha)))
         }
     }
 }

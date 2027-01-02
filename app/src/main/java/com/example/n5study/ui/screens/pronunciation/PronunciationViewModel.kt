@@ -3,6 +3,8 @@ package com.example.n5study.ui.screens.pronunciation
 import android.app.Application
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
@@ -26,6 +28,8 @@ class PronunciationViewModel(app: Application) : AndroidViewModel(app) {
         val index: Int = 0,
         val micState: MicState = MicState.IDLE,
         val heard: String = "",
+        /** True when the user has tapped "Show Answer" for the current card. */
+        val answerVisible: Boolean = false,
     ) {
         val current: KanaItem? get() = items.getOrNull(index)
     }
@@ -33,6 +37,8 @@ class PronunciationViewModel(app: Application) : AndroidViewModel(app) {
     private val _state = MutableStateFlow(UiState())
     val state: StateFlow<UiState> = _state.asStateFlow()
 
+    // SpeechRecognizer must live on the main thread
+    private val mainHandler = Handler(Looper.getMainLooper())
     private var recognizer: SpeechRecognizer? = null
 
     init {
@@ -40,26 +46,28 @@ class PronunciationViewModel(app: Application) : AndroidViewModel(app) {
             val data = KanaRepository.load(app)
             val items = data.items
                 .filter { it.romaji.isNotBlank() }
-                .shuffled()                          // randomise order up front
+                .shuffled()
             _state.value = UiState(loading = false, items = items)
         }
     }
 
     // ── Navigation ────────────────────────────────────────────────────────────
 
-    /** Pick a random card that is not the one currently shown. */
     fun next() {
         val s = _state.value
         if (s.items.size <= 1) return
-        val nextIdx = (0 until s.items.size)
-            .filter { it != s.index }
-            .random()
-        _state.value = s.copy(index = nextIdx, micState = MicState.IDLE, heard = "")
+        val nextIdx = (0 until s.items.size).filter { it != s.index }.random()
+        stopListeningInternal()
+        _state.value = s.copy(
+            index = nextIdx,
+            micState = MicState.IDLE,
+            heard = "",
+            answerVisible = false,
+        )
     }
 
-    fun prev() {
-        // Prev still moves randomly — there's no meaningful "previous" in a random drill
-        next()
+    fun showAnswer() {
+        _state.value = _state.value.copy(answerVisible = true)
     }
 
     // ── Speech recognition ────────────────────────────────────────────────────
@@ -67,35 +75,54 @@ class PronunciationViewModel(app: Application) : AndroidViewModel(app) {
     fun startListening() {
         val s = _state.value
         if (s.micState == MicState.LISTENING || s.current == null) return
-
         _state.value = s.copy(micState = MicState.LISTENING, heard = "")
 
-        val context = getApplication<Application>()
-        recognizer?.destroy()
-        recognizer = SpeechRecognizer.createSpeechRecognizer(context).apply {
-            setRecognitionListener(object : RecognitionListener {
-                override fun onResults(results: Bundle) {
-                    val matches = results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
-                    handleResult(matches)
-                }
-                override fun onError(error: Int) {
-                    _state.value = _state.value.copy(micState = MicState.IDLE, heard = "")
-                }
-                override fun onReadyForSpeech(p: Bundle?) = Unit
-                override fun onBeginningOfSpeech() = Unit
-                override fun onRmsChanged(v: Float) = Unit
-                override fun onBufferReceived(b: ByteArray?) = Unit
-                override fun onEndOfSpeech() = Unit
-                override fun onPartialResults(p: Bundle?) = Unit
-                override fun onEvent(t: Int, p: Bundle?) = Unit
-            })
-            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ja-JP")
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ja-JP")
-                putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
-                putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+        // SpeechRecognizer must be created on the main thread
+        mainHandler.post {
+            recognizer?.destroy()
+            recognizer = null
+
+            val ctx = getApplication<Application>()
+            if (!SpeechRecognizer.isRecognitionAvailable(ctx)) {
+                // No recognizer on this device — go back to IDLE gracefully
+                _state.value = _state.value.copy(micState = MicState.IDLE, heard = "")
+                return@post
             }
-            startListening(intent)
+
+            recognizer = SpeechRecognizer.createSpeechRecognizer(ctx).also { sr ->
+                sr.setRecognitionListener(object : RecognitionListener {
+                    override fun onResults(results: Bundle) {
+                        val matches = results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                        handleResult(matches)
+                    }
+
+                    override fun onError(error: Int) {
+                        // ERROR_NO_MATCH (7) and ERROR_SPEECH_TIMEOUT (6) are normal —
+                        // just return to IDLE so the user can try again.
+                        _state.value = _state.value.copy(micState = MicState.IDLE, heard = "")
+                    }
+
+                    override fun onReadyForSpeech(p: Bundle?) = Unit
+                    override fun onBeginningOfSpeech() = Unit
+                    override fun onRmsChanged(v: Float) = Unit
+                    override fun onBufferReceived(b: ByteArray?) = Unit
+                    override fun onEndOfSpeech() = Unit
+                    override fun onPartialResults(p: Bundle?) = Unit
+                    override fun onEvent(t: Int, p: Bundle?) = Unit
+                })
+
+                val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ja-JP")
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ja-JP")
+                    putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, true)
+                    putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
+                    putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+                    // Keep listening for up to 5 s of speech before auto-stopping
+                    putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L)
+                    putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 200L)
+                }
+                sr.startListening(intent)
+            }
         }
     }
 
@@ -119,31 +146,36 @@ class PronunciationViewModel(app: Application) : AndroidViewModel(app) {
         )
 
         if (correct) {
-            // Auto-advance to a random next card after the flash settles
             viewModelScope.launch {
                 delay(900)
                 next()
             }
         } else {
-            // Reset mic after showing the red flash
             viewModelScope.launch {
-                delay(1000)
+                delay(1200)
                 _state.value = _state.value.copy(micState = MicState.IDLE, heard = "")
             }
         }
     }
 
     fun stopListening() {
-        recognizer?.stopListening()
+        stopListeningInternal()
         if (_state.value.micState == MicState.LISTENING) {
             _state.value = _state.value.copy(micState = MicState.IDLE, heard = "")
         }
     }
 
+    private fun stopListeningInternal() {
+        mainHandler.post {
+            recognizer?.stopListening()
+            recognizer?.destroy()
+            recognizer = null
+        }
+    }
+
     override fun onCleared() {
         super.onCleared()
-        recognizer?.destroy()
-        recognizer = null
+        stopListeningInternal()
     }
 }
 
