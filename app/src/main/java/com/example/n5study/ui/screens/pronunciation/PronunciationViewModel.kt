@@ -25,7 +25,6 @@ class PronunciationViewModel(app: Application) : AndroidViewModel(app) {
         val items: List<KanaItem> = emptyList(),
         val index: Int = 0,
         val micState: MicState = MicState.IDLE,
-        /** Text from the last recognition attempt, shown for feedback. */
         val heard: String = "",
     ) {
         val current: KanaItem? get() = items.getOrNull(index)
@@ -39,33 +38,28 @@ class PronunciationViewModel(app: Application) : AndroidViewModel(app) {
     init {
         viewModelScope.launch {
             val data = KanaRepository.load(app)
-            // Only use base kana that have a romaji reading (skip pure combiners)
-            val items = data.items.filter { it.romaji.isNotBlank() }
+            val items = data.items
+                .filter { it.romaji.isNotBlank() }
+                .shuffled()                          // randomise order up front
             _state.value = UiState(loading = false, items = items)
         }
     }
 
     // ── Navigation ────────────────────────────────────────────────────────────
 
-    /** Move forward; wraps around from last to first. */
+    /** Pick a random card that is not the one currently shown. */
     fun next() {
         val s = _state.value
-        if (s.items.isEmpty()) return
-        val nextIdx = (s.index + 1) % s.items.size
+        if (s.items.size <= 1) return
+        val nextIdx = (0 until s.items.size)
+            .filter { it != s.index }
+            .random()
         _state.value = s.copy(index = nextIdx, micState = MicState.IDLE, heard = "")
     }
 
     fun prev() {
-        val s = _state.value
-        if (s.items.isEmpty()) return
-        val prevIdx = (s.index - 1 + s.items.size) % s.items.size
-        _state.value = s.copy(index = prevIdx, micState = MicState.IDLE, heard = "")
-    }
-
-    fun jumpTo(index: Int) {
-        val s = _state.value
-        val i = index.coerceIn(0, s.items.lastIndex)
-        _state.value = s.copy(index = i, micState = MicState.IDLE, heard = "")
+        // Prev still moves randomly — there's no meaningful "previous" in a random drill
+        next()
     }
 
     // ── Speech recognition ────────────────────────────────────────────────────
@@ -87,7 +81,6 @@ class PronunciationViewModel(app: Application) : AndroidViewModel(app) {
                 override fun onError(error: Int) {
                     _state.value = _state.value.copy(micState = MicState.IDLE, heard = "")
                 }
-                // Unused callbacks
                 override fun onReadyForSpeech(p: Bundle?) = Unit
                 override fun onBeginningOfSpeech() = Unit
                 override fun onRmsChanged(v: Float) = Unit
@@ -113,8 +106,6 @@ class PronunciationViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
 
-        // Accept if any match contains the kana character itself OR its romaji reading.
-        // Romaji comparison is done in lowercase and stripped of long-vowel marks.
         val target = current.kana
         val targetRomaji = current.romaji.lowercase().normaliseRomaji()
         val correct = matches.any { heard ->
@@ -122,22 +113,21 @@ class PronunciationViewModel(app: Application) : AndroidViewModel(app) {
                 heard.lowercase().normaliseRomaji().contains(targetRomaji)
         }
 
-        val heard = matches.first()
         _state.value = _state.value.copy(
             micState = if (correct) MicState.CORRECT else MicState.WRONG,
-            heard = heard,
+            heard = matches.first(),
         )
 
         if (correct) {
-            // Auto-advance after the flip animation (800 ms) + brief hold (400 ms)
+            // Auto-advance to a random next card after the flash settles
             viewModelScope.launch {
-                delay(1200)
+                delay(900)
                 next()
             }
         } else {
-            // Reset to IDLE after showing the wrong feedback
+            // Reset mic after showing the red flash
             viewModelScope.launch {
-                delay(1500)
+                delay(1000)
                 _state.value = _state.value.copy(micState = MicState.IDLE, heard = "")
             }
         }
@@ -157,7 +147,6 @@ class PronunciationViewModel(app: Application) : AndroidViewModel(app) {
     }
 }
 
-// Strip macrons / long-vowel markers so "oo" == "ō" etc.
 private fun String.normaliseRomaji(): String =
     this.replace('ā', 'a').replace('ī', 'i').replace('ū', 'u')
         .replace('ē', 'e').replace('ō', 'o')
