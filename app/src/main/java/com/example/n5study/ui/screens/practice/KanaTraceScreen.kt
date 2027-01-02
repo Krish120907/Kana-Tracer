@@ -1,5 +1,6 @@
 package com.example.n5study.ui.screens.practice
 
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -8,6 +9,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,11 +26,13 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -36,10 +40,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -64,6 +70,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -136,15 +143,18 @@ fun KanaTraceScreen(
     var animate by remember { mutableStateOf(false) }
     var animProgress by remember { mutableFloatStateOf(0f) }
     var currentStrokeIndex by remember { mutableIntStateOf(0) }
+    var showJumpDialog by remember { mutableStateOf(false) }
 
-    // Auto-advance on correct, retry on wrong
+    // Auto-advance on correct (wrap around); retry on wrong
     LaunchedEffect(state.allStrokesDone) {
         if (!state.allStrokesDone) return@LaunchedEffect
         delay(1200)
         userStrokes.clear()
         currentStrokeIndex = 0
-        if (state.overallPass == true && state.selected < state.items.lastIndex) {
-            vm.select(state.selected + 1)
+        if (state.overallPass == true) {
+            // Wrap: after the last character go back to the first
+            val next = (state.selected + 1) % state.items.size.coerceAtLeast(1)
+            vm.select(next)
         } else {
             vm.resetStrokes()
         }
@@ -165,6 +175,47 @@ fun KanaTraceScreen(
     val tolerances = vm.settings.tolerances()
     val target = vm.targetStrokes()
     val kanaItem = state.items.getOrNull(state.selected)
+
+    // ── Jump-to dialog ────────────────────────────────────────────────────────
+    if (showJumpDialog) {
+        var input by remember { mutableStateOf("") }
+        val total = state.items.size
+        AlertDialog(
+            onDismissRequest = { showJumpDialog = false },
+            title = { Text("Jump to character") },
+            text = {
+                Column {
+                    Text("Enter a number between 1 and $total", fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(12.dp))
+                    OutlinedTextField(
+                        value = input,
+                        onValueChange = { v ->
+                            // Allow only digits, cap at 3 chars so the field doesn't grow
+                            if (v.all { it.isDigit() } && v.length <= 3) input = v
+                        },
+                        label = { Text("Character number") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    )
+                }
+            },
+            confirmButton = {
+                Button(onClick = {
+                    val n = input.toIntOrNull()
+                    if (n != null && n in 1..total) {
+                        userStrokes.clear()
+                        currentStrokeIndex = 0
+                        vm.select(n - 1)   // UI is 1-based, index is 0-based
+                    }
+                    showJumpDialog = false
+                }) { Text("Go") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showJumpDialog = false }) { Text("Cancel") }
+            },
+        )
+    }
 
     Surface(color = TraceBackground, modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -447,8 +498,10 @@ fun KanaTraceScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Button(
-                            onClick = { vm.select(state.selected - 1) },
-                            enabled = state.selected > 0,
+                            onClick = {
+                                val prev = (state.selected - 1 + state.items.size.coerceAtLeast(1)) % state.items.size.coerceAtLeast(1)
+                                vm.select(prev)
+                            },
                             modifier = Modifier.weight(1f).height(48.dp),
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(
@@ -465,6 +518,7 @@ fun KanaTraceScreen(
                             Modifier
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(ChipBg)
+                                .clickable { showJumpDialog = true }
                                 .padding(horizontal = 14.dp, vertical = 12.dp),
                             Alignment.Center,
                         ) {
@@ -477,8 +531,7 @@ fun KanaTraceScreen(
                         }
 
                         Button(
-                            onClick = { vm.select(state.selected + 1) },
-                            enabled = state.selected < state.items.lastIndex,
+                            onClick = { vm.select((state.selected + 1) % state.items.size.coerceAtLeast(1)) },
                             modifier = Modifier.weight(1f).height(48.dp),
                             shape = RoundedCornerShape(12.dp),
                         ) {
